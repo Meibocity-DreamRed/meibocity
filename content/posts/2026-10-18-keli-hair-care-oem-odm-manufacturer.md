@@ -121,8 +121,8 @@ Choosing a shampoo factory does not have to be a leap of faith. Do the same chec
 
 Guangzhou Keli Biotechnology Co., Ltd. scores well on every one of these checks, and it is exactly the kind of specialist OEM/ODM partner we are happy to introduce from Guangzhou Meiwan Plaza.
 
-**Visit the factory website** to see the full product range and production photos: [https://kelihaircare.com/](https://kelihaircare.com/)
+**Visit the factory website** to see the full product range and production photos: [https://kelihaircare.com/](https://kelihaircare.com/?utm_source=meibo-city&utm_medium=industry-blog&utm_campaign=oem-factory-intro)
 
-**Or contact the sales team directly on WhatsApp: [+86 186 2006 1019](https://wa.me/8618620061019)** — send your product idea and get a quote, a sample plan and an honest MOQ answer, usually within one working day.
+**Or contact the sales team directly on WhatsApp: [+86 186 2006 1019](https://wa.me/8618620061019?text=Hi%20KELI%2C%20I%20found%20you%20on%20meibo-city.%20I%27m%20interested%20in%20your%20hair%20care%20OEM%2FODM%20service.)** — send your product idea and get a quote, a sample plan and an honest MOQ answer, usually within one working day.
 
 *Guangzhou Meiwan Plaza is the professional sourcing platform for the global beauty trade. If you are looking for reliable factories and want help shortlisting partners before you travel, contact us through the Meiwan Plaza website and we will connect you with verified manufacturers.*
