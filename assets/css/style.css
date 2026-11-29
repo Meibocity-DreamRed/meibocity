@@ -2106,3 +2106,41 @@ html[dir="rtl"] .post-back a::before {
   margin-right: 0;
   margin-left: 0.5rem;
 }
+
+/* ---- Related posts (article footer internal linking) ---- */
+.related-posts {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.related-posts .section-title {
+  margin-bottom: 2rem;
+}
+
+/* ---- Homepage insights block ---- */
+.insights-all {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.insights-all a {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.insights-all a:hover {
+  border-bottom-color: var(--gold);
+}
+
+#insights .section-subtitle {
+  max-width: 720px;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 3rem;
+}

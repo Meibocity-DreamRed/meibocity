@@ -7,6 +7,9 @@ AIGC:
     ContentPropagator: 001191440300708461136T1XGW3
     PropagateID: 216e96c63500ee3d2ef6b0156280e9aa_fcec3be1c32611f197eb525400393706
     ReservedCode2: DbaPqDaF29PYPWc43F4X2ZSBSKSgZvcMECX5ahCgIRWqZk3KjtwaoSBoohBGIZxi5g1Lzfib0xmodhQfHkfIu/qfSYu93qeEfkGg6gRUfenl9LKTU0hDMd/v7WHUwBcIaZBv7xoZt59KNP08TL9MHb3/m9V5z6ROKzrlFsDr2jkurqXkTfyfF/qdSEU=
+title: "A First-Timer's Guide to Beauty Wholesale Sourcing in Guangzhou"
+excerpt: "A practical first-timer's map of Guangzhou's beauty wholesale districts - Yuexiu, Baiyun, Panyu and Tianhe - plus trip planning, MOQ and sampling advice."
+author: "Guangzhou Meibo City"
 ---
 
 

@@ -7,6 +7,9 @@ AIGC:
     ContentPropagator: 001191440300708461136T1XGW3
     PropagateID: 216e96c63500ee3d2ef6b0156280e9aa_fc2413dfc32611f18019525400248c00
     ReservedCode2: ARjkK+HHau6afjXmVgXuxAr/yHU6wdBF0Hq4Y+w5H/aOdY98Wef3rdj2TurYhFTeWLH7r5MPQauLts9miWt1LmhrNPvVi4K2xLXW3nQ29oIbtfRaPYzjegZwW5BhC99APlo+q1EjP8NGTb9hJI8a7SEvKqEe1q5CpUMkMoB8WcEygUkuG30k9Gb1WYw=
+title: "The B2B Beauty Wholesale Playbook: How Sourcing in Guangzhou Really Works"
+excerpt: "A step-by-step B2B beauty wholesale playbook: preparing a product brief, comparing suppliers, negotiating MOQ and verifying factories in Guangzhou."
+author: "Guangzhou Meibo City"
 ---
 
 

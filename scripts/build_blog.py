@@ -45,6 +45,29 @@ except ImportError:  # pragma: no cover
 
 SITE_URL = "https://meibo-city.com"
 SITE_NAME = "Guangzhou Meibo City"
+
+# --------------------------------------------------------------------------- #
+# Google Tag Manager
+# --------------------------------------------------------------------------- #
+# The container is injected into every generated page (blog listing + articles)
+# so that new posts automatically carry analytics. The same snippet is added to
+# the static pages (index / about / products / contact) by scripts/inject_gtm.py.
+GTM_ID = "GTM-PZLGR4HW"
+
+GTM_HEAD = """  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PZLGR4HW');</script>
+  <!-- End Google Tag Manager -->
+"""
+
+GTM_NOSCRIPT = """  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZLGR4HW"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+"""
 DEFAULT_AUTHOR = "Guangzhou Meibo City"
 DEFAULT_DESCRIPTION = (
     "Beauty, hair, cosmetics and salon supply wholesale insights from "
@@ -56,6 +79,13 @@ POSTS_DIR = ROOT / "content" / "posts"
 BLOG_DIR = ROOT / "blog"
 INDEX_HTML = ROOT / "index.html"
 SITEMAP_PATH = ROOT / "sitemap.xml"
+
+# The homepage carries a block of links to the newest posts so that article
+# pages are not reachable only through blog.html (shallow internal linking
+# slows down discovery/crawling). The block is regenerated on every build.
+LATEST_START = "<!-- LATEST-INSIGHTS-START -->"
+LATEST_END = "<!-- LATEST-INSIGHTS-END -->"
+LATEST_COUNT = 4
 
 STATIC_PAGES = ["index.html", "about.html", "products.html", "contact.html", "blog.html"]
 
@@ -278,7 +308,7 @@ def render_page(title: str, description: str, canonical: str, body: str,
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{GTM_HEAD}  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{desc_e}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canon_e}">
@@ -299,7 +329,7 @@ def render_page(title: str, description: str, canonical: str, body: str,
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 </head>
 <body>
-
+{GTM_NOSCRIPT}
 {header}
 
 {body}
@@ -312,7 +342,7 @@ def render_page(title: str, description: str, canonical: str, body: str,
 """
 
 
-def render_article(post: Post, header: str, footer: str) -> str:
+def render_article(post: Post, posts: list, header: str, footer: str) -> str:
     canonical = f"{SITE_URL}{post.url_path}"
     title = f"{post.title} | {SITE_NAME}"
 
@@ -353,7 +383,8 @@ def render_article(post: Post, header: str, footer: str) -> str:
     <div class="container">
       <article class="post-content">{cover_html}
 {post.body_html}      </article>
-      <p class="post-back"><a href="/blog.html" data-i18n="blog.back">Back to blog</a></p>
+
+{render_related(post, posts)}      <p class="post-back"><a href="/blog.html" data-i18n="blog.back">Back to blog</a></p>
     </div>
   </section>
 
@@ -432,6 +463,88 @@ def render_listing(posts: list, header: str, footer: str) -> str:
                        og_type="website", jsonld=jsonld)
 
 
+def render_related(current: Post, posts: list) -> str:
+    """Contextual links from this article to the other published posts."""
+    others = [p for p in posts if p.stem != current.stem]
+    if not others:
+        return ""
+    cards = "\n".join(render_card(p) for p in others[:3])
+    return f"""      <aside class="related-posts">
+        <h2 class="section-title">Related insights</h2>
+        <div class="blog-grid">
+{cards}
+        </div>
+      </aside>
+
+"""
+
+
+def render_home_latest(posts: list) -> str:
+    """Homepage block linking straight to the newest articles."""
+    if not posts:
+        return f"  {LATEST_START}\n  {LATEST_END}\n"
+
+    cards = []
+    for post in posts[:LATEST_COUNT]:
+        cover = (
+            f'<img src="{html_lib.escape(post.cover, quote=True)}" '
+            f'alt="{html_lib.escape(post.title, quote=True)}" loading="lazy">'
+            if post.cover else ""
+        )
+        cards.append(
+            f"""        <a class="blog-card" href="{post.url_path}">
+          <div class="blog-card-cover">{cover}</div>
+          <div class="blog-card-body">
+            <p class="blog-card-date">{post.long_date}</p>
+            <h3 class="blog-card-title">{html_lib.escape(post.title)}</h3>
+            <p class="blog-card-excerpt">{html_lib.escape(post.excerpt)}</p>
+            <span class="blog-card-more">Read more</span>
+          </div>
+        </a>"""
+        )
+    grid = "\n".join(cards)
+
+    return f"""  {LATEST_START}
+  <section class="section-padding" id="insights">
+    <div class="container">
+      <span class="section-tag">Industry Insights</span>
+      <h2 class="section-title">Latest Sourcing Guides</h2>
+      <p class="section-subtitle">
+        Practical guides for importers, brand owners and distributors working
+        with Guangzhou&rsquo;s beauty and hair care supply chain.
+      </p>
+      <div class="blog-grid">
+{grid}
+      </div>
+      <p class="insights-all"><a href="/blog.html">View all articles &rarr;</a></p>
+    </div>
+  </section>
+  {LATEST_END}
+"""
+
+
+def sync_home_latest(posts: list) -> None:
+    """Rewrite the marker-delimited homepage block in place."""
+    raw = INDEX_HTML.read_text(encoding="utf-8", errors="replace")
+    start = raw.find(LATEST_START)
+    end = raw.find(LATEST_END)
+    if start == -1 or end == -1 or end < start:
+        print(f"  ! {INDEX_HTML.name}: insight markers not found, homepage left untouched")
+        return
+
+    block = render_home_latest(posts)
+    # `block` already carries the markers; splice it over the old block,
+    # preserving the indentation of the line the marker starts on.
+    line_start = raw.rfind("\n", 0, start) + 1
+    indent = raw[line_start:start]
+    if indent:
+        block = block.replace("  " + LATEST_START, indent + LATEST_START, 1) \
+                     .replace("  " + LATEST_END, indent + LATEST_END, 1)
+    updated = raw[:line_start] + block + raw[end + len(LATEST_END):]
+    INDEX_HTML.write_text(updated, encoding="utf-8", newline="\n")
+    print(f"  updated {INDEX_HTML.name} ({LATEST_COUNT} newest posts linked)")
+
+
 # --------------------------------------------------------------------------- #
 # Sitemap
 # --------------------------------------------------------------------------- #
@@ -482,7 +595,8 @@ def main() -> int:
     for p in posts:
         print(f"    - {p.display_date}  {p.source.name}")
 
-    print("\n[2/4] Reading header/footer from index.html ...")
+    print("\n[2/4] Syncing homepage insights block + reading header/footer ...")
+    sync_home_latest(posts)
     header, footer = load_chrome()
     print("  header and footer extracted")
 
@@ -498,7 +612,7 @@ def main() -> int:
     print("  wrote blog.html")
 
     for post in posts:
-        page = render_article(post, header, footer)
+        page = render_article(post, posts, header, footer)
         target = BLOG_DIR / f"{post.stem}.html"
         target.write_text(page, encoding="utf-8", newline="\n")
         print(f"  wrote blog/{post.stem}.html")
