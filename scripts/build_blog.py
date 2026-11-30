@@ -68,6 +68,34 @@ GTM_NOSCRIPT = """  <!-- Google Tag Manager (noscript) -->
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 """
+
+# --------------------------------------------------------------------------- #
+# Footer — Network / Sister Sites
+# --------------------------------------------------------------------------- #
+# Reciprocal dofollow links to the sister sites. Injected right before the
+# footer copyright bar so that the footer block copied from ``index.html`` and
+# every newly generated article page always carries it.
+NETWORK_BLOCK = """    <div class="footer-network">
+      <h4>Network / Sister Sites</h4>
+      <ul class="footer-network-list">
+        <li><a href="https://beautybayplaza.com/" target="_blank" rel="noopener">Beauty Bay Plaza</a></li>
+        <li><a href="https://zhongdamall.com/" target="_blank" rel="noopener">Zhongda Mall</a></li>
+        <li><a href="https://www.bymwgc.com/" target="_blank" rel="noopener">Bymwgc Beauty City</a></li>
+      </ul>
+    </div>
+"""
+
+
+def ensure_network_block(footer: str) -> str:
+    """Guarantee the footer carries the Network / Sister Sites block (idempotent)."""
+    if "footer-network" in footer:
+        return footer
+    anchor = '    <div class="footer-bottom">'
+    if anchor not in footer:
+        return footer
+    return footer.replace(anchor, NETWORK_BLOCK + anchor, 1)
+
+
 DEFAULT_AUTHOR = "Guangzhou Meibo City"
 DEFAULT_DESCRIPTION = (
     "Beauty, hair, cosmetics and salon supply wholesale insights from "
@@ -289,7 +317,7 @@ def load_chrome():
     header = extract_block(raw, '<header class="site-header">', "</header>")
     footer = extract_block(raw, '<footer class="site-footer">', "</footer>")
     header = mark_blog_active(make_absolute_assets(header))
-    footer = make_absolute_assets(footer)
+    footer = ensure_network_block(make_absolute_assets(footer))
     return header, footer
 
 

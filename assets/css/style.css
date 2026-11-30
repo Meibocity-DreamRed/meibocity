@@ -2144,3 +2144,49 @@ html[dir="rtl"] .post-back a::before {
   margin-right: 0;
   margin-bottom: 3rem;
 }
+
+/* ============================================================
+   Footer — Network / Sister Sites
+   ============================================================ */
+.footer-network {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 36px 2rem 0;
+}
+
+.footer-network h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.footer-network-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-network-list li {
+  margin: 0;
+}
+
+.footer-network-list a {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-smooth);
+}
+
+.footer-network-list a:hover {
+  color: var(--gold);
+}
+
+html[dir="rtl"] .footer-network {
+  text-align: right;
+}
